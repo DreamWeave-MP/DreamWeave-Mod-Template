@@ -2,13 +2,13 @@ manifest_version = 1
 
 [package]
 id = "org.dreamweave.mod-template"
-version = "0.4.3"
+version = "0.4.4"
 jess_api = "1"
 include = ["src", "tests"]
 tests = ["tests/run.jsl"]
 
 [dependencies]
-"org.dreamweave.site" = "=0.1.1"
+"org.dreamweave.site" = "=0.1.2"
 "org.dreamweave.theme" = "=0.2.1"
 "org.dreamweave.magick" = "0.5"
 "org.dreamweave.vfs" = "2"
