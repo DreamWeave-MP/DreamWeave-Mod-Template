@@ -1,0 +1,37 @@
+{
+  "schema_version": "4",
+  "document": "index",
+  "generator": "DreamWeave Mod Template 0.3.0",
+  "site": {
+    "name": "Fixture Mods",
+    "url": "https://base.test/"
+  },
+  "projects": [
+    {
+      "id": "beta-id",
+      "name": "Beta",
+      "summary": "The second mod",
+      "type": "collection",
+      "status": "active",
+      "page": "https://base.test/beta/",
+      "manifest": "https://base.test/dreamweave/projects/beta-id.json",
+      "manifest_sha256": "8bb6c8f7d3c9f55d82c1f474f95211ee473bbacab7fe4ecb37157d15e3dcab71",
+      "updated": "2026-01-01",
+      "channels": {
+        "development": "0.61-dev.1",
+        "nightly": "0.7",
+        "stable": "0.6"
+      }
+    },
+    {
+      "id": "gamma-id",
+      "name": "",
+      "type": "mod",
+      "status": "active",
+      "page": "https://base.test/gamma/",
+      "manifest": "https://base.test/dreamweave/projects/gamma-id.json",
+      "manifest_sha256": "1e8cef01782695adb0c4e1348952b425523d2935685913c5d337219c6d86ca3f",
+      "channels": {}
+    }
+  ]
+}

@@ -1,69 +1,134 @@
-# Welcome to the DreamWeave Mod Template!
+# DreamWeave Mod Template
 
-The Mod Template is designed to be an easy-to-use, batteries-included means for you to self-host your mods and applications.
-It's built on Zola, relying on its powerful templating and macros to provide a wide variety of community interaction and distribution features you won't find elsewhere.
+A mod page, its documentation, installable archives, and the metadata tools need to find, verify
+and install the mod, all from one repository and servable from any static host.
 
-## What it offers:
+You write two files per mod. The template validates them, packages byte-reproducible archives,
+publishes releases, and builds a site that people read and DreamWeave clients (CHIMERA, St4sh,
+anything that follows [the protocol](https://dreamweave-mp.github.io/DreamWeave-Mod-Template/guide/protocol/))
+read without scraping it.
 
-- Optional Giscus integration for comments
-- Optional RSS/Atom feed generation for readers to subscribe
-- Optional Auto-generated install instructions (install_instructions shortcode)
-- Optional pre-formatted credits sections (credits shortcode)
-- Optional Search with elasticlunr.js
-- Optional page view counts provided by GoatCounter
-- Automatic packaging and uploading for all mods
-- Mod manager download buttons for [ModdingLinked MO2](https://www.nexusmods.com/site/mods/874) or [umo](https://modding-openmw.gitlab.io/umo/) using the modl:// spec
-- Various color palettes & styles
-- Unlimited taxonomy types to sort your site however you want.
+## Start
 
-## Okay, How Do I Use It?
+1. Click **Use this template** (not Fork) and create your repository. Set
+   **Settings → Pages → Source** to **GitHub Actions**.
+2. In `config.toml`, set `github_username` and `github_project` to your repository. For comments,
+   enable Discussions on it and install the [giscus app](https://github.com/apps/giscus).
+3. Give `content/home/mod.toml` a fresh random UUID as its `id` (`uuidgen` makes one; so does CI's
+   error if you forget). Set `slug` to a short name like `my_mod`: it names your archive and your
+   release tags.
+4. Replace Candlelight's files in `content/home` with your mod, and rewrite `content/home/index.md`:
+   `title` is the mod's name, `description` its summary, the body its page.
+5. Commit and push. On the first push the workflow finishes the copy: it removes the template's own
+   source (`src/`, `tests/`, `bench/`, `jess.toml`, `content/template`), names the template as your
+   site's tool in `jess-workspace.toml`, pins it in `jess.lock`, and commits both; `git pull` before
+   your next push. Then it validates everything and publishes the page and a development build. To preview
+   first, [install jess](https://github.com/DreamWeave-MP/jess/releases), then
+   `jess workspace sync --publisher https://dreamweave-mp.github.io/DreamWeave-Mod-Template/`
+   once (`sync --locked` once the lock exists) and
+   `jess workspace run --trusted dreamweave-site -- public http://localhost:8000/` for every look;
+   serve `public/` with any static file server.
+6. Release: add a `[[releases]]` entry, then
 
-First, decide if you want a single-page site or not. The template's optimized out of the box for single-page sites, but you can host everything on a single site if you want.
+   ```sh
+   git commit -am "My Mod 1.0.0"
+   git tag my_mod-1.0.0 && git push origin HEAD my_mod-1.0.0
+   ```
 
-Then, fork this repository on GitHub. Clone it onto your computer, and open `config.toml`. This document contains all the global configuration values for your site, defining where it's hosted, whether to use feeds and search, etc.
-It's crucial you open this file and set the correct values for your site, or it will break - badly.
+   CI builds the archive from the tag, records its hash in `mod.lock` with a commit of its own, and
+   publishes it.
 
-### The Mandatory Stuff
-First, set the base_url. The default one is `https://DreamWeave-MP.github.io/DreamWeave-Mod-Template`. It should look like this: `https://OWNER_USERNAME.github.io/REPO_NAME`, where `OWNER_USERNAME` is either the account or the organization that owns the repo.
+[Start here](https://dreamweave-mp.github.io/DreamWeave-Mod-Template/guide/start-here/) walks
+through it properly. You need git, plus [jess](https://github.com/DreamWeave-MP/jess) to preview.
+Everything else runs in GitHub Actions: no Python, no Node, no Rust, no accounts.
 
-Now, scroll down to `[extra]` and set github_username and github_project appropriately. Don't leave yet!
+## What you get
 
-`giscus` is used to set up comments for your page. This is optional if you use it, but you ***really*** need to change or delete it, because it will point to the mod template's comment section out of the box.
+- **A mod page** with compatibility, requirements, conflicts, components, screenshots with a
+  keyboard-driven viewer, install instructions generated per package format including the exact
+  `openmw.cfg` lines, a changelog, and credits. Sections with nothing to say do not appear.
+- **Archives that ship their documentation**: the page and its docs rendered as offline HTML in
+  `Documentation/`, next to your mod's files. Flat, BAIN, or BAIN with a generated FOMOD installer.
+- **Modding tools too**: a Rust program in the same repository is built per platform by
+  StroggForge, recorded and published like any release, with a download per platform on its page.
+  A Rust library goes to crates.io, and its site becomes its API reference.
+- **Releases you can verify**: CI records each release's SHA-256 in `mod.lock` when its tag is
+  pushed, and from then on refuses to publish that version with any other bytes.
+- **A place on the network**: `dreamweave.json` and a manifest per project, linked from every page,
+  describing identity, releases, artifacts, sources, dependencies and install data. Mirrors serve
+  bytes by hash; they never become the authority.
+- **Documentation sections** with a recursive sidebar, breadcrumbs, a page table of contents,
+  scoped search and copy buttons.
+- **One mod or a catalog of them.** Delete one line and the front page becomes a paginated catalog;
+  every project keeps its own id, releases and tags.
+- **A discussion on every mod page**, backed by your repository's GitHub Discussions through giscus
+  and styled to match. Enable Discussions and install the giscus app; there are no ids to paste.
+- **Nothing phoning home.** No analytics, web fonts or CDN unless you configure them. Every page works
+  without JavaScript, and comments are the only third-party embed.
 
-`goatcounter_username` is mandatory to enable goatcounter. PLEASE also set this up for yourself or disable it entirely, since your page visits will be tracked by DreamWeave's goatcounter instance if you don't. Of course, you're more than welcome to let us track your page views if you want.
+## What CI runs
 
-Finally, if you want a multi-page site, set `segment_versions = true`. This will ensure your git releases have properly set versions for each different thing you publish.
+You never run the template's tooling; CI does, through StroggForge's `modGlobalBuild` workflow,
+which `.github/workflows/build_site.yml` calls. The tooling is a Jess package,
+`org.dreamweave.mod-template`, whose source is this repository's `src/`; a site made from the
+template names it in `jess-workspace.toml` instead, and `jess.lock` pins the exact version the site
+builds with, together with the theme and the site generator it uses. `jess workspace sync --locked`
+restores them from their publisher, checked against the digests the lock holds, and each step below
+is one of the package's own command targets, run over the repository.
 
-Then, open `content/_index.md`. It'll look like this:
-```markdown
-+++
+| Command | When | Does |
+|---|---|---|
+| `jess workspace run --trusted dreamweave-check` | every push | Validate every project, including its files against `mod.toml`; suggest a `mod.toml` for V4 pages |
+| `jess workspace run --trusted dreamweave-build -- <base url>` | every push | Package development builds and write the protocol files |
+| `jess workspace run --trusted dreamweave-site -- public <base url>` | every push | Render the site into `public/` |
+| `jess workspace run --trusted dreamweave-links -- public <base url>` | every push | Check the built site's local links, anchors and HTML structure |
+| `jess workspace run --trusted dreamweave-release -- <tag>` | release tags | Build a release from its tag |
+| `jess workspace run --trusted dreamweave-record -- dist/release.json` | release tags | Record that release in `mod.lock` on the default branch |
+| `jess workspace run --trusted dreamweave-record-crates` | the default branch | Record the declared crate versions crates.io has |
+| `jess workspace run --trusted dreamweave-record-releases` | the default branch | Record a program's tagged releases from their GitHub releases |
 
-# For multi-page sites, simply delete or comment out this config option
-redirect_to = "home"
-sort_by = "title"
+`jess.lock` is written by the first sync against the template's publisher,
+`https://dreamweave-mp.github.io/DreamWeave-Mod-Template/`: CI does that on a site's first push and
+commits the lock, so nobody needs jess installed to start. To move a site to a newer template,
+change the requirement in `jess-workspace.toml`, sync again and commit the lock it writes. Every file
+of the theme comes from the pinned packages, none from your repository, which is what keeps sites
+from drifting apart: see [Customizing](https://dreamweave-mp.github.io/DreamWeave-Mod-Template/guide/customizing/#templates). This repository is the template, so its workspace's one member
+is the root package and it builds its own site with its working tree; its tests run with
+`jess workspace test`.
 
-+++
-```
+## Where things live
 
-Delete this line: `redirect_to = "home"`. Now, your homepage will be browseable. You now have a multi-page site!
+| Path | What |
+|---|---|
+| `content/<project>/index.md` | The mod's name, summary and page |
+| `content/<project>/mod.toml` | Everything structured about the mod |
+| `content/<project>/mod.lock` | What each published release contains (written by CI) |
+| `content/<project>/…` | The mod itself and its docs; all of it ships |
+| `config.toml` | The site: URL, title, repository, palette, header links |
+| `sass/brand.sass` | Your branding; the template never touches it |
+| `templates/`, `sass/`, `static/` | Files laid over the theme package's: a template of the same name replaces the theme's. The template ships none but `sass/brand.sass`'s home |
+| `jess-workspace.toml`, `jess.lock` | Which template version builds the site, pinned with its theme and generator. Here, the workspace of the build tool itself |
+| `jess.toml`, `src/`, `tests/`, `bench/` | The build tool, `org.dreamweave.mod-template`: a Jess package whose project page is `content/template`. CI removes these from a copy on its first push |
+| `static/schemas/` | JSON Schemas for everything the site publishes |
 
-Go back to the top.
+## Documentation
 
-### The Fun Stuff
+The [guide](https://dreamweave-mp.github.io/DreamWeave-Mod-Template/guide/) covers
+[project pages](https://dreamweave-mp.github.io/DreamWeave-Mod-Template/guide/project-pages/),
+[every mod.toml key](https://dreamweave-mp.github.io/DreamWeave-Mod-Template/guide/mod-toml/),
+[releases](https://dreamweave-mp.github.io/DreamWeave-Mod-Template/guide/releases/),
+[packages](https://dreamweave-mp.github.io/DreamWeave-Mod-Template/guide/packages/),
+[dependencies](https://dreamweave-mp.github.io/DreamWeave-Mod-Template/guide/dependencies/),
+[customizing](https://dreamweave-mp.github.io/DreamWeave-Mod-Template/guide/customizing/),
+[migrating from V4](https://dreamweave-mp.github.io/DreamWeave-Mod-Template/guide/migration/),
+and the [architecture](https://dreamweave-mp.github.io/DreamWeave-Mod-Template/guide/architecture/).
+It is also in this repository under `content/guide/`; delete it from your copy if you like.
 
-Decide what you want your `title`, and `logo_text` to be. These will be shown on all pages. The `generate_feeds` option determines whether to generate RSS and atom feeds, and enabling `build_search_index` will make your site searchable.
+## License
 
-If you want to use additional *taxonomies*, for sorting your pages and posts, you may do so under the `taxonomies` section. By default, the only built-in taxonomy is `tags`, effectively for sorting mods by category.
+The template is licensed under either of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE), at
+your option; it was AGPL-3.0 before September 2026. The bundled fonts carry their own licenses, in
+the `LICENSE-*Font.txt` and `README-GalBasicFont.txt` files. Your mod's license is yours: set
+`license` in its `mod.toml`.
 
-By default, the top bar is disabled, but you can re-enable it by uncommenting `menu_items` and adding your own entries to it.
-
-## The Rest
-
-Now your site's up and running. You've got the basics down! There's a bit more for you to learn, though.
-Check out `content/home/index.md` and `content/simplified/index.md`. Here you'll see examples of what your pages can look like (and also more documentation on how to use the mod template).
-You *need* to build frontmatter for every mod. That's the section between `---` or `+++`. `simplified/index.md` contains the most minimal frontmatter possible, whereas `home/index.md` contains all possible fields.
-Your frontmatter may be yaml, using `---`, or TOML, using `+++` before and after your frontmatter.
-
-For more info, and guides on expanding the site yourself, check out [Zola's Docs](https://www.getzola.org/documentation/getting-started/overview/).
-
-Thanks for checking out the DreamWeave Mod Template. Please consider sponsoring DreamWeave on [Ko-Fi](https://ko-fi.com/magicaldave)
+If this saves you time, consider sponsoring DreamWeave on [Ko-fi](https://ko-fi.com/magicaldave).

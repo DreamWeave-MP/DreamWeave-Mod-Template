@@ -1,0 +1,48 @@
+# Written by `jess workspace sync`: what the members depend on beyond each other, pinned.
+# Change a member's dependencies and sync again rather than editing this.
+lock_version = 2
+
+[[package]]
+id = "org.dreamweave.dream-archive"
+version = "2.0.0"
+digest = "2542758bf2af0319bcecca13eb44158c43b87733d207eb02f13d647412ee9dc1"
+source = "publisher"
+manifest = "https://dreamweave-mp.github.io/dream_archive/dreamweave/projects/a8ec99fb-1938-42cc-8b9f-87994e046594.json"
+artifact_sha256 = "281c27bf86a2b9ea14dc9baa4959a9a9d213784332acfefcc9a9a9e623035730"
+dependencies = []
+
+[[package]]
+id = "org.dreamweave.magick"
+version = "0.5.0"
+digest = "3693ab3e11661137ddf318d675a9f17648780f42ad093178cd83e4d32180fa35"
+source = "publisher"
+manifest = "https://dreamweave-mp.github.io/magick/dreamweave/projects/4aefcc8f-913f-48f5-8980-2326173a7288.json"
+artifact_sha256 = "a2e67acc0e3cca1e557bf628a0969b9575d898635cc76112abd48287832c5f7c"
+dependencies = []
+
+[[package]]
+id = "org.dreamweave.site"
+version = "0.1.2"
+digest = "b1fe01983c91e9e160c307f55daa138bf103f1e639184ec615b6c1d2a39b7ab6"
+source = "publisher"
+manifest = "https://dreamweave-mp.github.io/dreamweave-site/dreamweave/projects/0d00eb81-e2ac-4e51-a4ae-718241adc828.json"
+artifact_sha256 = "3f9903c5336266e8ab578487c62af3f88ac93261c50ffe063eee85fcfbcddea9"
+dependencies = []
+
+[[package]]
+id = "org.dreamweave.theme"
+version = "0.2.1"
+digest = "6e49b9b075b262f7e33dadc4d2310f9e271ebb7015b5fc5db4b835c930f5a5d2"
+source = "publisher"
+manifest = "https://dreamweave-mp.github.io/dreamweave-theme/dreamweave/projects/817cd62f-bacb-4786-815c-fb47ab2fe80a.json"
+artifact_sha256 = "393837a33e726e2183e4a704f1ccf99a0bc77f1fa5cea85b58e707686d0645da"
+dependencies = []
+
+[[package]]
+id = "org.dreamweave.vfs"
+version = "2.0.0"
+digest = "b501db857f2b619c32963763173330348ea57602f1e53303a487fa6025994fab"
+source = "publisher"
+manifest = "https://dreamweave-mp.github.io/vfstool/dreamweave/projects/b5412bc5-4c2c-49d6-b488-dd772a1046fa.json"
+artifact_sha256 = "66df02c8b706cc1a2579bb956521d4cfca970d4b9216a23028f51a6a20018401"
+dependencies = ["org.dreamweave.dream-archive"]
