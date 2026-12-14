@@ -325,6 +325,52 @@
       "groups": [],
       "extensions": {},
       "critical_extensions": []
+    },
+    {
+      "version": "0.4.4",
+      "locked_from": "f721a3f460645df2089a321871b931744c321a05",
+      "artifacts": [
+        {
+          "id": "jpk",
+          "format": "jpk",
+          "filename": "org.dreamweave.mod-template-0.4.4.jpk",
+          "media_type": "application/vnd.jess.jpk",
+          "size": 188384,
+          "digests": {
+            "sha256": "09ceb8ba18c8d06a612b58c716f467a3dd8812777f1c4d65f24efae5fff7bf47"
+          },
+          "jess": {
+            "package": "org.dreamweave.mod-template",
+            "jess_api": "1",
+            "content_digest": "bc273ac853ed007e054c04c226ba9127231421cdf194f956fb1d0b13ced239a3",
+            "dependencies": {
+              "org.dreamweave.magick": "0.5",
+              "org.dreamweave.site": "=0.1.2",
+              "org.dreamweave.theme": "=0.2.1",
+              "org.dreamweave.vfs": "2"
+            }
+          }
+        }
+      ],
+      "runtimes": {},
+      "platforms": [],
+      "provides": [],
+      "relationships": [],
+      "components": [
+        {
+          "id": "main",
+          "name": "DreamWeave Mod Template",
+          "path": ".",
+          "required": true,
+          "default": true,
+          "requires": [],
+          "conflicts": [],
+          "suggested_with": []
+        }
+      ],
+      "groups": [],
+      "extensions": {},
+      "critical_extensions": []
     }
   ]
 }
