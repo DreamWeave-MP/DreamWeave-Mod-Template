@@ -22,11 +22,11 @@ dependencies = []
 
 [[package]]
 id = "org.dreamweave.site"
-version = "0.1.1"
-digest = "d2d4af2903e741bf046ead35361609644c4272c588668988327937a5cdd1d071"
+version = "0.1.2"
+digest = "b1fe01983c91e9e160c307f55daa138bf103f1e639184ec615b6c1d2a39b7ab6"
 source = "publisher"
 manifest = "https://dreamweave-mp.github.io/dreamweave-site/dreamweave/projects/0d00eb81-e2ac-4e51-a4ae-718241adc828.json"
-artifact_sha256 = "b922b403f8ed33384f861df12a52d7a8a4afdd4b1d6494ce0992bce97f5da412"
+artifact_sha256 = "3f9903c5336266e8ab578487c62af3f88ac93261c50ffe063eee85fcfbcddea9"
 dependencies = []
 
 [[package]]
