@@ -18,6 +18,14 @@ format = "jpk"
 jess = "org.dreamweave.mod-template"
 
 [[releases]]
+version = "0.4.4"
+date = 2026-12-14
+summary = "A list item written over several lines shows up whole on the page."
+fixed = [
+    "A wrapped list item was cut at its first line break and the rest of it became a paragraph after the list, which also broke the cards of `features()`. The DreamWeave Site 0.1.2 keeps the lines together.",
+]
+
+[[releases]]
 version = "0.4.3"
 date = 2026-11-28
 summary = "The template builds with magick 0.5, the vector and painting release, whose 0.1 API it uses unchanged and whose images it writes byte for byte as before."
